@@ -393,6 +393,7 @@ char    *resource;
  *      リソース・データベースからオプションを設定
  */
 
+void
 GetResources()
 {
   char  *resource;
@@ -504,6 +505,7 @@ GetResources()
  *      ねずみ型カーソルを作る
  */
 
+void
 MakeMouseCursor()
 {
     Pixmap                      theCursorSource;
@@ -533,6 +535,7 @@ MakeMouseCursor()
  *      色を初期設定する
  */
 
+void
 SetupColors()
 {
     XColor      theExactColor;
@@ -694,7 +697,7 @@ InitScreen(DisplayName)
     fprintf(stderr, "Display not suported shape extension.\n");
     NoShape = True;
                                        }
-#endif SHAPE
+#endif /* SHAPE */
 
   theScreen = DefaultScreen(theDisplay);
   theDepth = DefaultDepth(theDisplay, theScreen);
@@ -781,7 +784,7 @@ InitScreen(DisplayName)
  */
 
 void
-RestoreCursor()
+RestoreCursor(int signum)
 {
   XSetWindowAttributes  theWindowAttributes;
   BitmapGCData *BitmapGCDataTablePtr;
@@ -879,7 +882,7 @@ DrawNeko(x, y, DrawAnime)
                           0, 0, DrawMask, ShapeSet);
 
       }
-#endif SHAPE
+#endif /* SHAPE */
       if (DontMapped) {
         XMapWindow(theDisplay, theWindow);
         DontMapped = 0;
@@ -1103,7 +1106,7 @@ CalcDxDy()
 
       if (ToWindow && status == 0) {
         fprintf(stderr, "%s: '%s', Target Lost.\n",ProgramName, WindowName);
-        RestoreCursor();
+        RestoreCursor(0);
       }
 
       if (theTargetAttributes.x+theTargetAttributes.width > 0 
@@ -1405,7 +1408,7 @@ ProcessNeko()
  */
 
 static void
-NullFunction()
+NullFunction(int signum)
 {
   /* No Operation */
 #if defined(SYSV) || defined(SVR4)
@@ -1652,5 +1655,5 @@ main(argc, argv)
 
   ProcessNeko();
 
-  RestoreCursor();
+  RestoreCursor(0);
 }

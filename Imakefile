@@ -1,10 +1,10 @@
-/**/# Cannot compile in using Gcc
-#             CC = cc
+    CDEBUGFLAGS = -O2
+      CCOPTIONS = -std=gnu17
 
   SYS_LIBRARIES = MathLibrary
 LOCAL_LIBRARIES = $(XLIB)
         DEPLIBS = $(DEPXLIB)
-        DEFINES = -DSHAPE
+        DEFINES = -DSHAPE -D_DEFAULT_SOURCE
 
 SimpleProgramTarget(oneko)
 
